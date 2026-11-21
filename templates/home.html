@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Home | Student Portal{% endblock %}
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">YOUR LEARNING SPACE</p>
+    <h1>Welcome to Student Portal</h1>
+    <p class="hero-copy">A simple place to access your student account and view your profile information.</p>
+    <div class="actions">
+        <a class="button" href="/login">Login</a>
+        <a class="button button-light" href="/register">Create Account</a>
+    </div>
+</section>
+
+<section class="features">
+    <h2>Explore your portal</h2>
+    <div class="feature-grid">
+        <article class="feature-card">
+            <h3>Student Account</h3>
+            <p>Register and access your own account.</p>
+        </article>
+        <article class="feature-card">
+            <h3>Personal Dashboard</h3>
+            <p>View your student details after signing in.</p>
+        </article>
+        <article class="feature-card">
+            <h3>Password Security</h3>
+            <p>Passwords are stored as Argon2 hashes, not plain text.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

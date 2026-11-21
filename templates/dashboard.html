@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Student Portal{% endblock %}
+{% block content %}
+<section class="dashboard-heading">
+    <p class="eyebrow">STUDENT PORTAL</p>
+    <h1>Hello, {{ user.full_name }}!</h1>
+    <p>You are successfully logged in.</p>
+</section>
+
+<section class="profile-card">
+    <h2>Your profile</h2>
+    <dl class="profile-list">
+        <div><dt>Student ID</dt><dd>{{ user.id }}</dd></div>
+        <div><dt>Full name</dt><dd>{{ user.full_name }}</dd></div>
+        <div><dt>Username</dt><dd>{{ user.username }}</dd></div>
+        <div><dt>Email</dt><dd>{{ user.email }}</dd></div>
+        <div><dt>Role</dt><dd>{{ user.role|title }}</dd></div>
+    </dl>
+</section>
+
+{% if user.role == "admin" %}
+<section class="profile-card admin-panel">
+    <h2>Administrator</h2>
+    <p>Total registered students: <strong>{{ total_students }}</strong></p>
+    <a class="button" href="/admin/students">View all students</a>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Login | Student Portal{% endblock %}
+{% block content %}
+<section class="form-card">
+    <h1>Welcome back</h1>
+    <p class="muted">Log in to your student account.</p>
+
+    {% if registered %}
+        <div class="success">Registration successful. You can now log in.</div>
+    {% endif %}
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form action="/login" method="post">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+        <button class="button full-button" type="submit">Login</button>
+    </form>
+    <p class="form-bottom">New student? <a href="/register">Create an account</a></p>
+</section>
+{% endblock %}

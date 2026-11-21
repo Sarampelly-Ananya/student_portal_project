@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Register | Student Portal{% endblock %}
+{% block content %}
+<section class="form-card">
+    <h1>Create an account</h1>
+    <p class="muted">Register as a student to get started.</p>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form action="/register" method="post">
+        <label for="full_name">Full name</label>
+        <input id="full_name" name="full_name" type="text" maxlength="100" autocomplete="name" required>
+
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" minlength="3" maxlength="50" autocomplete="username" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" maxlength="120" autocomplete="email" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required>
+        <small>Use at least 8 characters.</small>
+
+        <label for="confirm_password">Confirm password</label>
+        <input id="confirm_password" name="confirm_password" type="password" minlength="8" autocomplete="new-password" required>
+
+        <button class="button full-button" type="submit">Register</button>
+    </form>
+    <p class="form-bottom">Already registered? <a href="/login">Login</a></p>
+</section>
+{% endblock %}
