@@ -1,0 +1,95 @@
+
+{% extends "base.html" %}
+
+{% block title %}Registration{% endblock %}
+
+{% block content %}
+
+<section class="form-card">
+
+    <h1>Create Account</h1>
+    <p class="muted">Register your Student Portal account.</p>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form action="/register" method="post">
+
+        <label>Account Type</label>
+        <select name="account_type" id="account_type" required>
+            <option value="student">Student</option>
+            <option value="admin">Admin</option>
+        </select>
+        <br><br>
+
+        <label>Full Name</label>
+        <input type="text" name="full_name" required>
+        <br><br>
+
+        <label>Username</label>
+        <input type="text" name="username" required>
+        <br><br>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+        <br><br>
+
+        <label>Password</label>
+        <input type="password" name="password" minlength="8" required>
+        <br><br>
+
+        <label>Confirm Password</label>
+        <input type="password" name="confirm_password" minlength="8" required>
+        <br><br>
+
+        <!-- Admin Setup Key -->
+        <div id="admin_key_section" style="display: none;">
+
+            <label>Admin Setup Key</label>
+            <input type="password" name="setup_key" id="setup_key">
+            <br><br>
+
+        </div>
+
+        <button class="button full" type="submit">
+            Register
+        </button>
+
+    </form>
+
+    <p class="small center">
+        Already have an account?
+        <a href="/login?role=student">Login</a>
+    </p>
+
+</section>
+
+<script>
+    const accountType = document.getElementById("account_type");
+    const adminKeySection = document.getElementById("admin_key_section");
+    const setupKey = document.getElementById("setup_key");
+
+    function checkAccountType() {
+
+        if (accountType.value === "admin") {
+
+            adminKeySection.style.display = "block";
+            setupKey.required = true;
+
+        } else {
+
+            adminKeySection.style.display = "none";
+            setupKey.required = false;
+            setupKey.value = "";
+
+        }
+    }
+
+    accountType.addEventListener("change", checkAccountType);
+
+    checkAccountType();
+</script>
+
+{% endblock %}
+

@@ -1,0 +1,181 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<style>
+    .profile-page {
+        min-height: 80vh;
+        padding: 50px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .profile-heading {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .profile-heading .eyebrow {
+        color: #4f46e5;
+        font-weight: bold;
+        letter-spacing: 4px;
+        font-size: 14px;
+    }
+
+    .profile-heading h1 {
+        font-size: 42px;
+        color: #1e293b;
+        margin: 12px 0;
+    }
+
+    .profile-heading p {
+        color: #64748b;
+        font-size: 18px;
+    }
+
+    .profile-card {
+        width: 100%;
+        max-width: 750px;
+        padding: 40px;
+        box-sizing: border-box;
+        background: white;
+        border-radius: 20px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    .profile-icon {
+        width: 85px;
+        height: 85px;
+        margin: 0 auto 25px;
+        background: #eef2ff;
+        color: #4f46e5;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+    }
+
+    .profile-row {
+        padding: 20px 10px;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        font-size: 18px;
+    }
+
+    .profile-row:last-of-type {
+        border-bottom: none;
+    }
+
+    .profile-label {
+        color: #64748b;
+        font-weight: 600;
+    }
+
+    .profile-value {
+        color: #1e293b;
+        font-weight: bold;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    .password-note {
+        margin-top: 25px;
+        padding: 18px;
+        background: #f1f5f9;
+        color: #475569;
+        border-radius: 10px;
+        line-height: 1.6;
+        font-size: 15px;
+        text-align: center;
+    }
+
+    .back-button {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 13px 30px;
+        background: #4f46e5;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+
+    .back-button:hover {
+        background: #3730a3;
+    }
+
+    @media (max-width: 600px) {
+        .profile-heading h1 {
+            font-size: 32px;
+        }
+
+        .profile-card {
+            padding: 25px 18px;
+        }
+
+        .profile-row {
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .profile-value {
+            text-align: left;
+        }
+    }
+</style>
+
+<section class="profile-page">
+
+    <div class="profile-heading">
+        <p class="eyebrow">STUDENT PORTAL</p>
+        <h1>My Profile</h1>
+        <p>View your personal account information.</p>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-icon">👤</div>
+
+        <div class="profile-row">
+            <span class="profile-label">Full Name</span>
+            <span class="profile-value">{{ user.full_name }}</span>
+        </div>
+
+        <div class="profile-row">
+            <span class="profile-label">Username</span>
+            <span class="profile-value">{{ user.username }}</span>
+        </div>
+
+        <div class="profile-row">
+            <span class="profile-label">Email</span>
+            <span class="profile-value">{{ user.email }}</span>
+        </div>
+
+        <div class="profile-row">
+            <span class="profile-label">Account Type</span>
+            <span class="profile-value">{{ user.role|title }}</span>
+        </div>
+
+        <div class="password-note">
+            🔒 Your password is not displayed or retrieved from the database.
+        </div>
+
+    </div>
+
+    <a href="/dashboard" class="back-button">
+        ← Back to Dashboard
+    </a>
+
+</section>
+
+{% endblock %}
+

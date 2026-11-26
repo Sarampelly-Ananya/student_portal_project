@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ role|title }} Login{% endblock %}
+{% block content %}
+<section class="form-card">
+    <h1>{{ role|title }} Login</h1>
+    {% if role == "admin" %}
+        <p class="muted">Login to access the admin dashboard and student records.</p>
+    {% else %}
+        <p class="muted">Login to access your Student Portal.</p>
+    {% endif %}
+    {% if registered %}<p class="success">Registration successful. You can now log in.</p>{% endif %}
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form action="/login" method="post">
+        <input type="hidden" name="role" value="{{ role }}">
+        <label>Username</label>
+        <input type="text" name="username" required autocomplete="username">
+        <label>Password</label>
+        <input type="password" name="password" required autocomplete="current-password">
+        <button class="button full" type="submit">Login</button>
+    </form>
+    {% if role == "student" %}
+    <p class="small center">Don't have an account? <a href="/register">Register here</a></p>
+    {% endif %}
+</section>
+{% endblock %}

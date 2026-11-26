@@ -1,0 +1,137 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Panel{% endblock %}
+
+{% block content %}
+
+<style>
+    .admin-page {
+        min-height: 80vh;
+        padding: 50px 25px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .admin-heading {
+        margin-bottom: 40px;
+    }
+
+    .admin-heading .eyebrow {
+        color: #0f766e;
+        font-size: 15px;
+        font-weight: bold;
+        letter-spacing: 4px;
+    }
+
+    .admin-heading h1 {
+        font-size: 44px;
+        color: #1e293b;
+        margin: 15px 0;
+    }
+
+    .admin-heading p {
+        font-size: 19px;
+        color: #64748b;
+    }
+
+    .admin-card {
+        width: 100%;
+        max-width: 750px;
+        min-height: 300px;
+        padding: 45px 35px;
+        box-sizing: border-box;
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .admin-icon {
+        font-size: 55px;
+        margin-bottom: 15px;
+    }
+
+    .admin-card h2 {
+        font-size: 25px;
+        color: #334155;
+        margin-bottom: 25px;
+    }
+
+    .student-count {
+        font-size: 65px;
+        font-weight: bold;
+        color: #0f766e;
+        margin-bottom: 10px;
+    }
+
+    .count-label {
+        font-size: 17px;
+        color: #64748b;
+        margin-bottom: 30px;
+    }
+
+    .admin-button {
+        display: inline-block;
+        padding: 15px 35px;
+        background: #0f766e;
+        color: white;
+        text-decoration: none;
+        border-radius: 9px;
+        font-size: 17px;
+        font-weight: bold;
+    }
+
+    .admin-button:hover {
+        background: #115e59;
+    }
+
+    @media (max-width: 600px) {
+        .admin-heading h1 {
+            font-size: 34px;
+        }
+
+        .admin-card {
+            padding: 30px 20px;
+        }
+    }
+</style>
+
+<section class="admin-page">
+
+    <div class="admin-heading">
+        <p class="eyebrow">ADMINISTRATION</p>
+        <h1>Admin Dashboard</h1>
+        <p>Welcome, {{ user.full_name }}.</p>
+    </div>
+
+    <div class="admin-card">
+
+        <div class="admin-icon">👥</div>
+
+        <h2>Student Overview</h2>
+
+        <div class="student-count">
+            {{ total_students }}
+        </div>
+
+        <p class="count-label">
+            Total Registered Students
+        </p>
+
+        <a href="/admin/students" class="admin-button">
+            View Student Records →
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

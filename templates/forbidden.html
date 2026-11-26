@@ -1,0 +1,93 @@
+
+{% extends "base.html" %}
+
+{% block title %}Access Denied{% endblock %}
+
+{% block content %}
+
+<style>
+    .denied-page {
+        min-height: 80vh;
+        padding: 40px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .denied-card {
+        width: 100%;
+        max-width: 750px;
+        padding: 65px 40px;
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    .denied-icon {
+        font-size: 75px;
+        margin-bottom: 20px;
+    }
+
+    .denied-card h1 {
+        font-size: 42px;
+        color: #dc2626;
+        margin-bottom: 20px;
+    }
+
+    .denied-card p {
+        font-size: 19px;
+        color: #64748b;
+        line-height: 1.7;
+        margin-bottom: 30px;
+    }
+
+    .denied-button {
+        display: inline-block;
+        padding: 14px 32px;
+        background: #4f46e5;
+        color: white;
+        text-decoration: none;
+        border-radius: 9px;
+        font-size: 17px;
+        font-weight: bold;
+    }
+
+    .denied-button:hover {
+        background: #3730a3;
+    }
+
+    @media (max-width: 600px) {
+        .denied-card {
+            padding: 40px 20px;
+        }
+
+        .denied-card h1 {
+            font-size: 32px;
+        }
+    }
+</style>
+
+<section class="denied-page">
+
+    <div class="denied-card">
+
+        <div class="denied-icon">🔒</div>
+
+        <h1>Access Denied</h1>
+
+        <p>
+            Sorry! You do not have permission to access this page.
+            This section is restricted to authorized users only.
+        </p>
+
+        <a href="/dashboard" class="denied-button">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

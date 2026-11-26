@@ -1,0 +1,203 @@
+
+{% extends "base.html" %}
+
+{% block title %}Welcome | Student Portal{% endblock %}
+
+{% block content %}
+
+<style>
+    .welcome-page {
+        min-height: 75vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 50px 20px;
+        text-align: center;
+    }
+
+    .welcome-page .eyebrow {
+        color: #6366f1;
+        font-weight: bold;
+        letter-spacing: 4px;
+        font-size: 14px;
+    }
+
+    .welcome-page h1 {
+        font-size: 42px;
+        color: #1e293b;
+        margin: 10px 0;
+    }
+
+    .welcome-page .lead {
+        color: #64748b;
+        font-size: 17px;
+        margin-bottom: 40px;
+    }
+
+    .login-cards {
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+        gap: 30px;
+        width: 100%;
+        max-width: 850px;
+        flex-wrap: wrap;
+    }
+
+    .login-card {
+        background: white;
+        padding: 35px 25px;
+        border-radius: 18px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        flex: 1;
+        min-width: 260px;
+        max-width: 360px;
+        text-align: center;
+        border: 1px solid #e2e8f0;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .login-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 14px 35px rgba(0,0,0,0.13);
+    }
+
+    .login-card .card-icon {
+        font-size: 42px;
+        margin-bottom: 15px;
+    }
+
+    .login-card h2 {
+        color: #1e293b;
+        margin-bottom: 12px;
+    }
+
+    .login-card p {
+        color: #64748b;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .login-button {
+        display: inline-block;
+        padding: 12px 35px;
+        background: #4f46e5;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: background 0.3s;
+    }
+
+    .login-button:hover {
+        background: #3730a3;
+    }
+
+    .admin-button {
+        background: #0f766e;
+    }
+
+    .admin-button:hover {
+        background: #115e59;
+    }
+
+    .register-area {
+        margin-top: 35px;
+        text-align: center;
+    }
+
+    .register-area p {
+        color: #64748b;
+        margin-bottom: 8px;
+    }
+
+    .register-area a {
+        color: #4f46e5;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .register-area a:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+        .welcome-page h1 {
+            font-size: 32px;
+        }
+
+        .login-cards {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .login-card {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+</style>
+
+<section class="welcome-page">
+
+    <p class="eyebrow">WELCOME</p>
+
+    <h1>Student Portal</h1>
+
+    <p class="lead">
+        Your gateway to a smarter and easier student experience.
+        Choose your account type to continue.
+    </p>
+
+    <div class="login-cards">
+
+        <!-- Student Login Card -->
+        <article class="login-card">
+
+            <div class="card-icon">🎓</div>
+
+            <h2>Student Login</h2>
+
+            <p>
+                Access your student dashboard,
+                manage your profile and view your account.
+            </p>
+
+            <a href="/login?role=student" class="login-button">
+                Student Login
+            </a>
+
+        </article>
+
+        <!-- Admin Login Card -->
+        <article class="login-card">
+
+            <div class="card-icon">🛡️</div>
+
+            <h2>Admin Login</h2>
+
+            <p>
+                Access the admin dashboard,
+                manage student information and records.
+            </p>
+
+            <a href="/login?role=admin"
+               class="login-button admin-button">
+                Admin Login
+            </a>
+
+        </article>
+
+    </div>
+
+    <!-- Registration Link Between Both Cards -->
+    <div class="register-area">
+
+        <p>Don't have an account yet?</p>
+
+        <a href="/register">Create an account</a>
+
+    </div>
+</section>
+{% endblock %}
